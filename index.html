@@ -77,8 +77,8 @@ footer { padding: 2rem 0 4rem; color: var(--muted); font-size: .95rem; }
       <li><a href="https://github.com/riarat">GitHub</a></li>
     </ul>
     <div class="viz">
-      <canvas id="plant" width="1760" height="760" tabindex="0" role="img" aria-label="Animation of glowing green plants growing branch by branch. Click or press Enter to grow a new garden."></canvas>
-      <p>A procedurally generated garden, different every time. Click it to grow a new one.</p>
+      <canvas id="plant" width="1760" height="760" tabindex="0" role="img" aria-label="Illustration of glowing green plants. Click or press Enter for a new garden."></canvas>
+      <p>A procedurally generated garden, different every time. Click it for a new one.</p>
     </div>
   </header>
 
@@ -192,7 +192,7 @@ footer { padding: 2rem 0 4rem; color: var(--muted); font-size: .95rem; }
   var W = 880, H = 380, MAXD = 8, DELAY = 200, GROW = 360;
   var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var still = true; // draw once, no animation
   var segs, total, t0, raf, visible = true, running = false;
   var rnd = function (a, b) { return a + Math.random() * (b - a); };
 
