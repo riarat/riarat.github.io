@@ -189,8 +189,8 @@ footer { padding: 2rem 0 4rem; color: var(--muted); font-size: .95rem; }
 (function () {
   document.getElementById("yr").textContent = new Date().getFullYear();
   var cv = document.getElementById("plant"), ctx = cv.getContext("2d");
-  var W = 880, H = 380, MAXD = 8, DELAY = 200, GROW = 360;
-  var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  var W = 880, H = 380, MAXD = 5, DELAY = 200, GROW = 360;
+  var dpr = 1;
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
   var still = true; // draw once, no animation
   var segs, total, t0, raf, visible = true, running = false;
@@ -208,7 +208,7 @@ footer { padding: 2rem 0 4rem; color: var(--muted); font-size: .95rem; }
     segs = [];
     for (var i = 0; i < 3; i++) {
       var x = (W / 4) * (i + 1) + rnd(-30, 30);
-      branch(x, H - 4, -Math.PI / 2 + rnd(-0.2, 0.2), rnd(52, 70), 0);
+      branch(x, H - 4, -Math.PI / 2 + rnd(-0.2, 0.2), rnd(64, 84), 0);
     }
     segs.sort(function (a, b) { return a.d - b.d; });
     total = MAXD * DELAY + GROW;
