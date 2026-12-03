@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #06120d; --surface: rgba(14, 40, 29, .6); --ink: #dff5e8; --muted: #8fb3a2;
+  --bg: #06120d; --surface: #0d261b; --ink: #dff5e8; --muted: #8fb3a2;
   --line: #1f4d39; --accent: #5dffa8; --accent2: #c4ff5e;
   --display: "Unbounded", "Avenir Next", "Segoe UI", sans-serif;
   --body: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -25,7 +25,7 @@ body {
     radial-gradient(60rem 30rem at 85% -5%, rgba(93, 255, 168, .14), transparent 70%),
     radial-gradient(50rem 30rem at -10% 55%, rgba(196, 255, 94, .08), transparent 70%),
     radial-gradient(rgba(93, 255, 168, .16) 1px, transparent 1.5px);
-  background-size: auto, auto, 28px 28px; background-attachment: fixed;
+  background-size: auto, auto, 28px 28px;
 }
 a { color: var(--accent); text-underline-offset: 3px; }
 a:focus-visible, canvas:focus-visible { outline: 3px solid var(--accent2); outline-offset: 3px; }
@@ -37,20 +37,20 @@ h1 { font: 700 clamp(2.3rem, 8vw, 4.25rem)/1.05 var(--display); letter-spacing: 
 .links { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; padding: 0; list-style: none; }
 .links a {
   display: inline-block; padding: .5rem 1.1rem; border: 1.5px solid var(--accent); border-radius: 18px 4px 18px 4px;
-  color: var(--accent); text-decoration: none; font-weight: 500; transition: background .2s, color .2s, box-shadow .2s;
+  color: var(--accent); text-decoration: none; font-weight: 500; transition: background .2s, color .2s;
 }
-.links a:hover { background: var(--accent); color: var(--bg); box-shadow: 0 0 22px rgba(93, 255, 168, .55); }
+.links a:hover { background: var(--accent); color: var(--bg); }
 .viz { margin-top: 2.5rem; }
 canvas { display: block; width: 100%; height: auto; border: 1.5px solid var(--line); border-radius: var(--leaf);
-  background: linear-gradient(180deg, rgba(6, 18, 13, .4), rgba(14, 50, 35, .55)); cursor: pointer; box-shadow: 0 0 40px rgba(93, 255, 168, .08); }
+  background: linear-gradient(180deg, rgba(6, 18, 13, .4), rgba(14, 50, 35, .55)); cursor: pointer; }
 .viz p { margin: .5rem 0 0; font-size: .9rem; color: var(--muted); }
 section { padding: 2.5rem 0; }
 h2 { font: 500 1.5rem/1.2 var(--display); letter-spacing: -0.01em; margin: 0 0 1.25rem; color: var(--ink); }
 h3 { font: 500 1.02rem/1.4 var(--display); margin: 0; }
-.panel, .proj { background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--leaf); padding: 1.5rem; backdrop-filter: blur(6px); }
+.panel, .proj { background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--leaf); padding: 1.5rem; }
 .role { position: relative; padding-left: 1.6rem; border-left: 2px solid var(--line); margin-bottom: 2rem; }
 .role::before { content: ""; position: absolute; left: -7px; top: .35rem; width: 12px; height: 12px; border-radius: 50%;
-  background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+  background: var(--accent);  }
 .role:last-child { margin-bottom: 0; }
 .meta { color: var(--muted); font-size: .95rem; margin: .1rem 0 .5rem; }
 ul.b { margin: 0; padding: 0; list-style: none; }
@@ -189,68 +189,93 @@ footer { padding: 2rem 0 4rem; color: var(--muted); font-size: .95rem; }
 (function () {
   document.getElementById("yr").textContent = new Date().getFullYear();
   var cv = document.getElementById("plant"), ctx = cv.getContext("2d");
-  var W = 880, H = 380, MAXD = 9, DELAY = 260, GROW = 420;
-  ctx.scale(cv.width / W, cv.height / H);
+  var W = 880, H = 380, MAXD = 8, DELAY = 200, GROW = 360;
+  var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var segs, total, t0, raf, timer;
+  var segs, total, t0, raf, visible = true, running = false;
   var rnd = function (a, b) { return a + Math.random() * (b - a); };
 
   function branch(x, y, a, len, d) {
     if (d > MAXD || len < 5) return;
     var nx = x + Math.cos(a) * len, ny = y + Math.sin(a) * len;
-    segs.push({ x: x, y: y, nx: nx, ny: ny, d: d });
+    segs.push({ x: x, y: y, nx: nx, ny: ny, d: d, done: 0, tip: false });
     branch(nx, ny, a + rnd(0.25, 0.65), len * rnd(0.74, 0.84), d + 1);
     branch(nx, ny, a - rnd(0.25, 0.65), len * rnd(0.74, 0.84), d + 1);
-    if (d > 1 && d < 6 && Math.random() < 0.3) branch(nx, ny, a + rnd(-0.15, 0.15), len * 0.7, d + 1);
   }
 
   function seed() {
     segs = [];
-    var n = 3 + Math.floor(Math.random() * 2);
-    for (var i = 0; i < n; i++) {
-      var x = (W / (n + 1)) * (i + 1) + rnd(-30, 30);
-      branch(x, H - 4, -Math.PI / 2 + rnd(-0.2, 0.2), rnd(48, 66), 0);
+    for (var i = 0; i < 3; i++) {
+      var x = (W / 4) * (i + 1) + rnd(-30, 30);
+      branch(x, H - 4, -Math.PI / 2 + rnd(-0.2, 0.2), rnd(52, 70), 0);
     }
     segs.sort(function (a, b) { return a.d - b.d; });
     total = MAXD * DELAY + GROW;
-  }
-
-  function draw(t) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.lineCap = "round";
-    ctx.shadowColor = "#5dffa8";
+    ctx.fillStyle = "rgba(93,255,168,.8)"; ctx.fillRect(0, H - 3, W, 2);
+  }
+
+  function line(s, p0, p1, wide) {
+    var k = s.d / MAXD;
+    ctx.strokeStyle = wide ? "rgba(93,255,168,.12)" : "hsl(" + (150 - k * 45) + ",100%," + (38 + k * 32) + "%)";
+    ctx.lineWidth = Math.max(1.2, (MAXD - s.d) * 1.0) + (wide ? 5 : 0);
+    ctx.beginPath();
+    ctx.moveTo(s.x + (s.nx - s.x) * p0, s.y + (s.ny - s.y) * p0);
+    ctx.lineTo(s.x + (s.nx - s.x) * p1, s.y + (s.ny - s.y) * p1);
+    ctx.stroke();
+  }
+
+  // Draws only what has newly grown since the last frame, so each frame is cheap.
+  function update(t) {
     for (var i = 0; i < segs.length; i++) {
-      var s = segs[i], p = Math.max(0, Math.min(1, (t - s.d * DELAY) / GROW));
-      if (p <= 0) continue;
-      var ex = s.x + (s.nx - s.x) * p, ey = s.y + (s.ny - s.y) * p, k = s.d / MAXD;
-      ctx.shadowBlur = 6 + k * 8;
-      ctx.strokeStyle = "hsl(" + (150 - k * 45) + ", 100%, " + (38 + k * 32) + "%)";
-      ctx.lineWidth = Math.max(1.2, (MAXD - s.d) * 0.95);
-      ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(ex, ey); ctx.stroke();
-      if (s.d >= MAXD - 2 && p === 1) {
-        ctx.shadowBlur = 14; ctx.fillStyle = "#c4ff5e";
-        ctx.beginPath(); ctx.arc(s.nx, s.ny, 2.6, 0, 6.283); ctx.fill();
+      var s = segs[i];
+      if (t < s.d * DELAY) break;
+      if (s.done >= 1) continue;
+      var p = Math.min(1, (t - s.d * DELAY) / GROW);
+      if (p > s.done) {
+        if (s.d < MAXD - 2) line(s, s.done, p, true);
+        line(s, s.done, p, false);
+        s.done = p;
+      }
+      if (p === 1 && s.d >= MAXD - 1 && !s.tip) {
+        s.tip = true; ctx.fillStyle = "rgba(196,255,94,.25)";
+        ctx.beginPath(); ctx.arc(s.nx, s.ny, 5, 0, 6.283); ctx.fill();
+        ctx.fillStyle = "#c4ff5e";
+        ctx.beginPath(); ctx.arc(s.nx, s.ny, 2.2, 0, 6.283); ctx.fill();
       }
     }
-    ctx.shadowBlur = 0;
-    var g = ctx.createLinearGradient(0, 0, W, 0);
-    g.addColorStop(0, "rgba(93,255,168,0)"); g.addColorStop(.5, "rgba(93,255,168,.9)"); g.addColorStop(1, "rgba(93,255,168,0)");
-    ctx.fillStyle = g; ctx.fillRect(0, H - 3, W, 2);
   }
 
-  function run() {
-    cancelAnimationFrame(raf); clearTimeout(timer); seed();
-    if (still) { draw(total); return; }
-    t0 = performance.now();
-    (function frame(now) {
-      var t = now - t0; draw(t);
-      if (t < total) raf = requestAnimationFrame(frame); else timer = setTimeout(run, 6000);
-    })(t0);
+  function frame(now) {
+    raf = 0;
+    if (!visible || document.hidden) { running = false; return; }
+    var t = now - t0; update(t);
+    if (t < total) raf = requestAnimationFrame(frame); else running = false;
   }
 
-  cv.addEventListener("click", run);
-  cv.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); run(); } });
-  run();
+  function resume() {
+    if (running || still) return;
+    running = true; t0 = performance.now() - (resume.t || 0); raf = requestAnimationFrame(frame);
+  }
+
+  function grow() {
+    cancelAnimationFrame(raf); running = false; seed();
+    if (still) { update(total); return; }
+    resume.t = 0; resume();
+  }
+
+  cv.addEventListener("click", grow);
+  cv.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); grow(); } });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (en) {
+      visible = en[0].isIntersecting;
+      if (visible && segs && segs[segs.length - 1].done < 1) { resume.t = performance.now() - t0; resume(); }
+    }).observe(cv);
+  }
+  grow();
 })();
 </script>
 </body>
