@@ -1,1 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Ria Rathi | Software Engineer</title>
+<meta name="description" content="Ria Rathi is a Computer Science student at Virginia Tech building software across systems engineering, computer vision, and cloud development.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #06120d; --surface: rgba(14, 40, 29, .6); --ink: #dff5e8; --muted: #8fb3a2;
+  --line: #1f4d39; --accent: #5dffa8; --accent2: #c4ff5e;
+  --display: "Unbounded", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --leaf: 28px 4px 28px 4px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink); font: 400 1.0625rem/1.65 var(--body); background-color: var(--bg);
+  background-image:
+    radial-gradient(60rem 30rem at 85% -5%, rgba(93, 255, 168, .14), transparent 70%),
+    radial-gradient(50rem 30rem at -10% 55%, rgba(196, 255, 94, .08), transparent 70%),
+    radial-gradient(rgba(93, 255, 168, .16) 1px, transparent 1.5px);
+  background-size: auto, auto, 28px 28px; background-attachment: fixed;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, canvas:focus-visible { outline: 3px solid var(--accent2); outline-offset: 3px; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 1.25rem; }
+header.hero { padding: 5rem 0 2.5rem; }
+h1 { font: 700 clamp(2.3rem, 8vw, 4.25rem)/1.05 var(--display); letter-spacing: -0.03em; margin: 0 0 1.1rem;
+  background: linear-gradient(100deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lede { font-size: 1.2rem; max-width: 34em; margin: 0 0 1.5rem; }
+.links { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; padding: 0; list-style: none; }
+.links a {
+  display: inline-block; padding: .5rem 1.1rem; border: 1.5px solid var(--accent); border-radius: 18px 4px 18px 4px;
+  color: var(--accent); text-decoration: none; font-weight: 500; transition: background .2s, color .2s, box-shadow .2s;
+}
+.links a:hover { background: var(--accent); color: var(--bg); box-shadow: 0 0 22px rgba(93, 255, 168, .55); }
+.viz { margin-top: 2.5rem; }
+canvas { display: block; width: 100%; height: auto; border: 1.5px solid var(--line); border-radius: var(--leaf);
+  background: linear-gradient(180deg, rgba(6, 18, 13, .4), rgba(14, 50, 35, .55)); cursor: pointer; box-shadow: 0 0 40px rgba(93, 255, 168, .08); }
+.viz p { margin: .5rem 0 0; font-size: .9rem; color: var(--muted); }
+section { padding: 2.5rem 0; }
+h2 { font: 500 1.5rem/1.2 var(--display); letter-spacing: -0.01em; margin: 0 0 1.25rem; color: var(--ink); }
+h3 { font: 500 1.02rem/1.4 var(--display); margin: 0; }
+.panel, .proj { background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--leaf); padding: 1.5rem; backdrop-filter: blur(6px); }
+.role { position: relative; padding-left: 1.6rem; border-left: 2px solid var(--line); margin-bottom: 2rem; }
+.role::before { content: ""; position: absolute; left: -7px; top: .35rem; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+.role:last-child { margin-bottom: 0; }
+.meta { color: var(--muted); font-size: .95rem; margin: .1rem 0 .5rem; }
+ul.b { margin: 0; padding: 0; list-style: none; }
+ul.b li { position: relative; padding-left: 1.2rem; margin-bottom: .35rem; }
+ul.b li::before { content: ""; position: absolute; left: 0; top: .55em; width: 8px; height: 8px; background: var(--accent2); border-radius: 8px 0 8px 0; }
+.projects { display: grid; gap: 1rem; }
+.proj { padding: 1.25rem 1.5rem; }
+.stack { color: var(--accent2); font-weight: 500; font-size: .95rem; margin: .1rem 0 .6rem; }
+dl { margin: 0; display: grid; grid-template-columns: 9rem 1fr; gap: .6rem 1rem; }
+dt { font-weight: 600; color: var(--accent); }
+dd { margin: 0; color: var(--muted); }
+footer { padding: 2rem 0 4rem; color: var(--muted); font-size: .95rem; }
+@media (max-width: 600px) { dl { grid-template-columns: 1fr; gap: 0; } dd { margin-bottom: .75rem; } header.hero { padding-top: 3rem; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>Ria Rathi</h1>
+    <p class="lede">Computer Science student at Virginia Tech who builds software across systems engineering, computer vision, and cloud development.</p>
+    <ul class="links">
+      <li><a href="mailto:riarathi05@gmail.com">Email</a></li>
+      <li><a href="https://linkedin.com/in/ria-rathi05">LinkedIn</a></li>
+      <li><a href="https://github.com/riarat">GitHub</a></li>
+    </ul>
+    <div class="viz">
+      <canvas id="plant" width="1760" height="760" tabindex="0" role="img" aria-label="Animation of glowing green plants growing branch by branch. Click or press Enter to grow a new garden."></canvas>
+      <p>A procedurally generated garden, different every time. Click it to grow a new one.</p>
+    </div>
+  </header>
 
+  <main>
+    <section id="about">
+      <h2>About</h2>
+      <p>I'm a senior studying Computer Science with minors in Cybersecurity and Math, graduating in May 2027. I like work that sits between code and the people who use it: debugging a student's failed deployment, mapping a researcher's reporting process, or tuning a model that scores how in sync a group of dancers is.</p>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="panel">
+        <div class="role">
+          <h3>Systems Engineering Intern, Lockheed Martin</h3>
+          <p class="meta">May 2026 to Aug 2026</p>
+          <ul class="b">
+            <li>Developed requirements and model-based systems engineering artifacts for a vertical launching system.</li>
+            <li>Built a user manual with Velocity Template Language that generates directly from the Cameo SysML model.</li>
+            <li>Compiled RVTM reports in DOORS, tracked work in Jira, and aligned requirements with the customer's standard through stakeholder reviews.</li>
+            <li>Led the software side of the intern team project, using MATLAB to visualize error in a proposed solution for navigating GPS-denied environments.</li>
+          </ul>
+        </div>
+        <div class="role">
+          <h3>Undergraduate Teaching Assistant, Cloud Software Development</h3>
+          <p class="meta">Jan 2026 to present, Virginia Tech</p>
+          <ul class="b">
+            <li>Support 85 students building, debugging, and deploying React and JavaScript applications to cloud environments.</li>
+            <li>Diagnose deployment failures on a Kubernetes-based server across environment configuration, build pipelines, API connectivity, and hosting.</li>
+            <li>Teach REST API integration, client-server architecture, and development best practices.</li>
+          </ul>
+        </div>
+        <div class="role">
+          <h3>Project Management Intern, Commonwealth Cyber Initiative SWVA</h3>
+          <p class="meta">Aug 2025 to May 2026</p>
+          <ul class="b">
+            <li>Redesigned the America Learns reporting workflow for 150+ researchers by gathering requirements and mapping the existing process.</li>
+          </ul>
+        </div>
+        <div class="role">
+          <h3>Software Engineer, Sentivity.ai</h3>
+          <p class="meta">Dec 2024 to May 2025</p>
+          <ul class="b">
+            <li>Built Render, the interface showing users their daily post sentiment metrics, using the Reddit API, TypeScript, and CSS, for an extension that filters negative posts and tracks sentiment trends.</li>
+            <li>Tested the sentiment model, a Hugging Face model fine-tuned in PyTorch, as part of a software team.</li>
+          </ul>
+        </div>
+        <div class="role">
+          <h3>Research Assistant to Dr. Trent Buskirk</h3>
+          <p class="meta">Jun 2024 to Mar 2025</p>
+          <ul class="b">
+            <li>Wrote a Python script to evaluate the accuracy of the textstat library's readability statistics for survey research.</li>
+            <li>Found that textstat misclassifies trisyllabic words as bisyllabic, and was credited in the paper "Chatbot Is a Two-Syllable Word...or Is It?"</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects">
+        <article class="proj">
+          <h3>MovementSync</h3>
+          <p class="stack">Python, OpenCV, MediaPipe, NumPy</p>
+          <ul class="b">
+            <li>A computer-vision system that scores how in sync a group is in dance videos, using real-time pose estimation.</li>
+            <li>Compares each dancer's MediaPipe landmarks to the group average, with adjustable sensitivity and live feedback in OpenCV.</li>
+          </ul>
+        </article>
+        <article class="proj">
+          <h3>Pathfinding Visualizer</h3>
+          <p class="stack">C++, SFML</p>
+          <ul class="b">
+            <li>An interactive app that runs A*, Dijkstra, BFS, and DFS with real-time visualization, built from modular Grid, Pathfinder, and Visualizer classes.</li>
+          </ul>
+        </article>
+        <article class="proj">
+          <h3>Artist Song Database</h3>
+          <p class="stack">Java, JUnit</p>
+          <ul class="b">
+            <li>Implemented closed hash tables with quadratic probing, collision handling, and rehashing, plus an adjacency-list graph.</li>
+            <li>Used Union-Find to find connected components, and tested with JUnit and mutation testing.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="panel">
+        <dl>
+          <dt>Languages</dt><dd>C++, C, Java, Python, SQL, TypeScript, JavaScript, MATLAB</dd>
+          <dt>AI and ML</dt><dd>PyTorch, TensorFlow, Hugging Face, OpenCV, MediaPipe, NumPy</dd>
+          <dt>Tools</dt><dd>React, Flask, REST APIs, AWS, Linux, Git, CI/CD, JUnit, Jira, IBM DOORS, Cameo (SysML)</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="involvement">
+      <h2>Involvement</h2>
+      <p>Professional Officer in Alpha Omega Epsilon, member of CyberVT, and Mentorship Chair for HackViolet.</p>
+    </section>
+  </main>
+
+  <footer>© <span id="yr">2026</span> Ria Rathi. Get in touch at <a href="mailto:riarathi05@gmail.com">riarathi05@gmail.com</a>.</footer>
+</div>
+
+<script>
+(function () {
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  var cv = document.getElementById("plant"), ctx = cv.getContext("2d");
+  var W = 880, H = 380, MAXD = 9, DELAY = 260, GROW = 420;
+  ctx.scale(cv.width / W, cv.height / H);
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var segs, total, t0, raf, timer;
+  var rnd = function (a, b) { return a + Math.random() * (b - a); };
+
+  function branch(x, y, a, len, d) {
+    if (d > MAXD || len < 5) return;
+    var nx = x + Math.cos(a) * len, ny = y + Math.sin(a) * len;
+    segs.push({ x: x, y: y, nx: nx, ny: ny, d: d });
+    branch(nx, ny, a + rnd(0.25, 0.65), len * rnd(0.74, 0.84), d + 1);
+    branch(nx, ny, a - rnd(0.25, 0.65), len * rnd(0.74, 0.84), d + 1);
+    if (d > 1 && d < 6 && Math.random() < 0.3) branch(nx, ny, a + rnd(-0.15, 0.15), len * 0.7, d + 1);
+  }
+
+  function seed() {
+    segs = [];
+    var n = 3 + Math.floor(Math.random() * 2);
+    for (var i = 0; i < n; i++) {
+      var x = (W / (n + 1)) * (i + 1) + rnd(-30, 30);
+      branch(x, H - 4, -Math.PI / 2 + rnd(-0.2, 0.2), rnd(48, 66), 0);
+    }
+    segs.sort(function (a, b) { return a.d - b.d; });
+    total = MAXD * DELAY + GROW;
+  }
+
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineCap = "round";
+    ctx.shadowColor = "#5dffa8";
+    for (var i = 0; i < segs.length; i++) {
+      var s = segs[i], p = Math.max(0, Math.min(1, (t - s.d * DELAY) / GROW));
+      if (p <= 0) continue;
+      var ex = s.x + (s.nx - s.x) * p, ey = s.y + (s.ny - s.y) * p, k = s.d / MAXD;
+      ctx.shadowBlur = 6 + k * 8;
+      ctx.strokeStyle = "hsl(" + (150 - k * 45) + ", 100%, " + (38 + k * 32) + "%)";
+      ctx.lineWidth = Math.max(1.2, (MAXD - s.d) * 0.95);
+      ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(ex, ey); ctx.stroke();
+      if (s.d >= MAXD - 2 && p === 1) {
+        ctx.shadowBlur = 14; ctx.fillStyle = "#c4ff5e";
+        ctx.beginPath(); ctx.arc(s.nx, s.ny, 2.6, 0, 6.283); ctx.fill();
+      }
+    }
+    ctx.shadowBlur = 0;
+    var g = ctx.createLinearGradient(0, 0, W, 0);
+    g.addColorStop(0, "rgba(93,255,168,0)"); g.addColorStop(.5, "rgba(93,255,168,.9)"); g.addColorStop(1, "rgba(93,255,168,0)");
+    ctx.fillStyle = g; ctx.fillRect(0, H - 3, W, 2);
+  }
+
+  function run() {
+    cancelAnimationFrame(raf); clearTimeout(timer); seed();
+    if (still) { draw(total); return; }
+    t0 = performance.now();
+    (function frame(now) {
+      var t = now - t0; draw(t);
+      if (t < total) raf = requestAnimationFrame(frame); else timer = setTimeout(run, 6000);
+    })(t0);
+  }
+
+  cv.addEventListener("click", run);
+  cv.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); run(); } });
+  run();
+})();
+</script>
+</body>
+</html>
